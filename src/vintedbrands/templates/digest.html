@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: sans-serif; color: #333; max-width: 700px; margin: 0 auto; padding: 20px; }
+    h1 { color: #09B1BA; }
+    .article { border: 1px solid #eee; border-radius: 8px; padding: 12px; margin-bottom: 16px; display: flex; gap: 16px; }
+    .article img { width: 80px; height: 80px; object-fit: cover; border-radius: 4px; }
+    .article-info { flex: 1; }
+    .price { font-weight: bold; color: #09B1BA; }
+    .meta { font-size: 0.85em; color: #888; }
+    a { color: #09B1BA; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h1>Vinted digest — {{ query }}</h1>
+  <p>{{ articles | length }} results found.</p>
+
+  {% for a in articles %}
+  <div class="article">
+    {% if a.image_url %}
+    <img src="{{ a.image_url }}" alt="{{ a.title }}">
+    {% endif %}
+    <div class="article-info">
+      <a href="{{ a.url }}"><strong>{{ a.title }}</strong></a><br>
+      <span class="price">{{ a.price }}</span>
+      <p class="meta">
+        {% if a.brand %}Brand: {{ a.brand }}{% endif %}
+        {% if a.size %} · Size: {{ a.size }}{% endif %}
+      </p>
+    </div>
+  </div>
+  {% else %}
+  <p>No articles found for this query.</p>
+  {% endfor %}
+
+  <hr>
+  <p style="font-size:0.8em;color:#aaa;">Sent by vintedbrands CLI</p>
+</body>
+</html>
